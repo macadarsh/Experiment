@@ -3,22 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello Adarsh</title>
+  <title>Shri Rocks!</title>
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; overflow: hidden; }
+
     body {
-      margin: 0;
-      height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
+      background: linear-gradient(-45deg, #ff2e63, #ff8a00, #21d4fd, #b621fe, #08d9d6);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
     }
-    h1 { font-size: 3rem; }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* floating blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.55;
+      animation: float 9s ease-in-out infinite;
+    }
+    .blob:nth-child(1) { width: 180px; height: 180px; background:#fff7; top: 12%; left: 15%; animation-delay: 0s; }
+    .blob:nth-child(2) { width: 120px; height: 120px; background:#ffec70aa; top: 65%; left: 20%; animation-delay: 1.5s; }
+    .blob:nth-child(3) { width: 220px; height: 220px; background:#00ffd5aa; top: 20%; left: 70%; animation-delay: 3s; }
+    .blob:nth-child(4) { width: 90px;  height: 90px;  background:#ff5cf4aa; top: 75%; left: 75%; animation-delay: 4.5s; }
+    .blob:nth-child(5) { width: 140px; height: 140px; background:#ffffff88; top: 45%; left: 45%; animation-delay: 2s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) translateX(0) scale(1); }
+      33%     { transform: translateY(-40px) translateX(25px) scale(1.1); }
+      66%     { transform: translateY(30px)  translateX(-20px) scale(0.95); }
+    }
+
+    center {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 12vw, 8rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+      text-shadow: 0 0 12px #fff, 0 0 30px #ff2e63, 0 0 60px #b621fe;
+      animation: pulse 2s ease-in-out infinite, sway 6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); text-shadow: 0 0 12px #fff, 0 0 30px #ff2e63, 0 0 60px #b621fe; }
+      50%     { transform: scale(1.08); text-shadow: 0 0 20px #fff, 0 0 50px #21d4fd, 0 0 90px #08d9d6; }
+    }
+
+    @keyframes sway {
+      0%,100% { rotate: -2deg; }
+      50%     { rotate: 2deg; }
+    }
+
+    .emoji { display: inline-block; animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-  <h1>Hello Adarsh!</h1>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+
+  <center>
+    <h1><span class="emoji">🎸</span> Shri Rocks! <span class="emoji">🤘</span></h1>
+  </center>
 </body>
 </html>
